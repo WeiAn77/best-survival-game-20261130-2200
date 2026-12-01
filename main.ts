@@ -1,3 +1,21 @@
+// WILDLIGHT — entry for make.fun best-survival-game-20261130-2200 (Node 22,
+// standard library only). The game is this directory's game/ folder: a
+// top-down survival game in plain static files that a desktop browser loads
+// offline (game/index.html and its ES modules, no library, no network
+// request). You are a wayfarer stranded in the Hollow Vale: chop trees, mine
+// stone and pick berries by day, raise a campfire and palisades, craft a
+// stone spear, cook the meat of the wolves you slay, and live to the dawn of
+// day 6. The program below hands it in: it copies game/ and screenshots/
+// from beside this file to /output and writes /output/dossier.json, the
+// summary the judge reads, with the vendored make.fun library. The four
+// screenshots in screenshots/ are real renders of the game's own code,
+// staged by game/src/shots.js (?shot=start|play|build|end with a fixed
+// seed); the first by name is the cover.
+//
+// Serve it locally with `node serve.ts`, then open http://localhost:8080.
+// Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
+//   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -43,6 +61,8 @@ try {
     join(out, 'dossier.json'),
     buildDossier(out, caps),
   );
+  // WILDLIGHT: one line on stdout so a local run shows the hand-in landed.
+  console.log(`WILDLIGHT dossier written to ${join(out, 'dossier.json')}`);
 } catch (err) {
   if (!(err instanceof DossierError)) throw err;
   // buildDossier stops at its first refusal; print every one, each path with the cap it is over, and exit 1. The
